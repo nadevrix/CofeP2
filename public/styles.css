@@ -1,0 +1,281 @@
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --muted-2: #9ca3af;
+  --brand: #005DB4;
+  --brand-hover: #0047a0;
+  --line: #e5e7eb;
+  --bg-soft: #f0f7ff;
+  --bg-accent: #e0f0ff;
+  --emerald: #047857;
+  --emerald-bg: #ecfdf5;
+  --amber: #b45309;
+  --amber-bg: #fffbeb;
+  --rose: #b91c1c;
+  --rose-bg: #fef2f2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.container.narrow {
+  max-width: 620px;
+}
+
+header {
+  text-align: center;
+  padding: 32px 0 40px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 8px;
+  font-family: ui-monospace, "SF Mono", monospace;
+}
+.eyebrow span:nth-child(2) { color: var(--line); }
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.lede {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.back {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+.back:hover { color: var(--brand); }
+
+/* ── Catálogo ─────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.product {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  transition: border-color 0.15s;
+}
+.product:hover { border-color: var(--brand); }
+.product-name { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+.product-desc { color: var(--muted); font-size: 12px; margin-bottom: 14px; min-height: 32px; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.price { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.currency { font-size: 11px; color: var(--muted); letter-spacing: 0.05em; }
+
+.btn {
+  width: 100%;
+  background: var(--brand);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+  text-decoration: none;
+  text-align: center;
+  display: inline-block;
+}
+.btn:hover:not(:disabled) { background: var(--brand-hover); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.btn-ghost {
+  background: var(--bg-soft);
+  color: var(--brand);
+}
+.btn.btn-ghost:hover:not(:disabled) { background: var(--bg-accent); }
+
+.info {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.info b { color: var(--text); }
+.info code {
+  background: white;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.loading {
+  text-align: center;
+  color: var(--muted);
+  padding: 60px 20px;
+  font-size: 14px;
+}
+
+/* ── Checkout ─────────────────────────────────────────── */
+.checkout-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.qr-section {
+  background: var(--bg-soft);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.qr-section img,
+.qr-section canvas {
+  width: 220px;
+  height: 220px;
+  background: white;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.qr-hint {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  max-width: 280px;
+}
+.qr-hint b { color: var(--text); }
+
+.detail-rows {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 14px;
+}
+.detail-row .label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.detail-row .value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+.detail-row .value.mono {
+  font-family: ui-monospace, "SF Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  word-break: break-all;
+}
+.detail-row .value.big {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.status-pill.pending { background: var(--amber-bg); color: var(--amber); }
+.status-pill.completed { background: var(--emerald-bg); color: var(--emerald); }
+.status-pill.overpaid { background: var(--amber-bg); color: var(--amber); }
+.status-pill.failed { background: var(--rose-bg); color: var(--rose); }
+.status-pill .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.status-pill.completed .dot,
+.status-pill.overpaid .dot,
+.status-pill.failed .dot { animation: none; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.actions {
+  padding: 0 24px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions .btn { flex: 1; min-width: 120px; }
+
+.result {
+  text-align: center;
+  padding: 40px 24px;
+}
+.result .check {
+  width: 60px; height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  border: 2px solid currentColor;
+}
+.result h2 { margin-bottom: 8px; }
+.result p { color: var(--muted); margin-bottom: 20px; }
+.result .stellar-link {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--brand);
+  text-decoration: none;
+  font-family: ui-monospace, "SF Mono", monospace;
+  margin-bottom: 24px;
+}
+.result.failed .check {
+  background: var(--rose-bg);
+  color: var(--rose);
+}

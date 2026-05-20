@@ -1,0 +1,22 @@
+{
+  "name": "cofepollar2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Demo del SDK @pollar/pay con UI custom y control total — Café Pollar #2",
+  "scripts": {
+    "dev": "tsx --watch src/server.ts",
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@pollar/pay": "file:../pollar-sdk",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^20",
+    "tsx": "^4.22.0",
+    "typescript": "^5.7.0"
+  }
+}

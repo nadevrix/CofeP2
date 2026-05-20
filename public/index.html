@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Pollar — SDK demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">
+        <span>Café Pollar</span>
+        <span>·</span>
+        <span>SDK con UX custom</span>
+      </div>
+      <h1>Demo · control total</h1>
+      <p class="lede">
+        El merchant renderiza su propio QR, polea con su lógica, decide qué mostrar en cada estado. Toda la integración pasa por el SDK <code>@pollar/pay</code>.
+      </p>
+    </header>
+
+    <section class="grid" id="catalog"></section>
+
+    <div class="info">
+      <b>Diferencia con cofepollar1 (Hosted Checkout)</b>
+      <br />
+      Acá <b>no redirigimos al checkout de Pollar</b> — el merchant arma su propia página con su branding, renderiza el QR adentro de su flujo de compra, y polea status con la lógica que quiera. La apiKey vive server-side (Express), el browser solo recibe JSON.
+      <br /><br />
+      Usá esta integración cuando necesitás: UX propia, sumar pasos custom (ej confirmar dirección antes), embedear el QR en un modal, traduccir mensajes, etc.
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
