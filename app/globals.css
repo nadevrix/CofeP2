@@ -164,7 +164,7 @@ h1 {
   align-items: center;
   gap: 14px;
 }
-.qr-section img,
+.qr-section svg,
 .qr-section canvas {
   width: 220px;
   height: 220px;

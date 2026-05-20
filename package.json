@@ -1,22 +1,25 @@
 {
   "name": "cofepollar2",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "type": "module",
-  "description": "Demo del SDK @pollar/pay con UI custom y control total — Café Pollar #2",
+  "description": "Demo del SDK @pollar/pay con UI custom y control total — Café Pollar #2 (Next.js)",
   "scripts": {
-    "dev": "tsx --watch src/server.ts",
-    "start": "tsx src/server.ts"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
   },
   "dependencies": {
     "@pollar/pay": "file:../pollar-sdk",
-    "dotenv": "^17.4.2",
-    "express": "^4.21.2"
+    "next": "16.2.4",
+    "qrcode.react": "^4.2.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@types/express": "^5.0.0",
     "@types/node": "^20",
-    "tsx": "^4.22.0",
-    "typescript": "^5.7.0"
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
   }
 }
